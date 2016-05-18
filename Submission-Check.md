@@ -6,7 +6,7 @@ dashboard-CV-per-template.txt:
 submission_story, submission_story_rank, submission_center, and principal_investigator
 are not null (submission_description is allowed to be null)
 
-* observation_tier is 1, 2, 3, or 4
+* observation_tier is 1, 2, or 3
 
 * column references in observation_summary are in dashboard-CV-per-column.txt
 
