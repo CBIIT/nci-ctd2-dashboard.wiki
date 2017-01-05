@@ -2,15 +2,15 @@
 
 dashboard-CV-per-template.txt:
 
-* observation_tier, template_name, observation_summary, template_description, submission_name, 
+* observation_tier, template_name, observation_summary, submission_name, submission_description, project, 
 submission_story, submission_story_rank, submission_center, and principal_investigator
-are not null (submission_description is allowed to be null)
+are not null (story_title is allowed to be null)
 
 * observation_tier is 1, 2, or 3
 
 * column references in observation_summary are in dashboard-CV-per-column.txt
 
-* submission_name format is <datestamp>-<template_name>
+* submission_name format is [datestamp]-[template_name]
 
 * submission_story is TRUE or FALSE
 
@@ -28,7 +28,27 @@ dashboard-CV-per-column.txt:
 
 * either subject or evidence must be specified, but not both
 
-* role is always specified and conforms to controlled vocabulary
+* role is always specified and conforms to controlled vocabulary:
+
+`    'gene': {'target','biomarker','oncogene','perturbagen','master regulator','candidate master regulator','interactor','background'},`
+
+`    'shrna': {'perturbagen'},`
+
+`    'tissue_sample': {'metastasis','disease','tissue'},`
+
+`    'cell_sample': {'cell line'},`
+
+`    'compound': {'candidate drug','perturbagen','metabolite','control compound'},`
+
+`    'animal_model': {'strain'},`
+
+`    'numeric': {'measured','observed','computed','background'},`
+
+`    'label': {'measured','observed','computed','species','background'},`
+
+`    'file': {'literature','measured','observed','computed','written','background'},`
+
+`    'url': {'measured','computed','reference','resource','link'}`
 
 * mime_type is specified when evidence is file, empty otherwise
 
@@ -44,9 +64,9 @@ submission text files:
 
 * subject, evidence, role, mime_type, numeric_units, and display_text rows should match dashboard-CV-per-column.txt (this is not necessary for the upload, but may indicate that change in a submission did not propagate to the dashboard-CV-per-column tab)
 
-* the file does not contain trailing empty rows or columns
+* the submission does not contain trailing empty rows or columns
 
-* submission_name format is <datestamp>-<template_name>, where datestamp consists of submission_date digits
+* submission_name format is [datestamp]-[template_name], where datestamp consists of submission_date digits
 
 * submission_date format is four-digit year, two-digit month, and two-digit day separated by periods
 
